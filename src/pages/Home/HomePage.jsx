@@ -20,13 +20,13 @@ const areas = [
 const empresas = [
     { 
         name: 'Finansueños', 
-        logoUrl: '/images/logos/finansueños.png', 
+        logoUrl: null, 
         websiteUrl: 'https://www.finansueños.com', 
         description: 'Unimos la tecnología financiera y la experiencia humana para ofrecer soluciones ágiles de crédito.' 
     },
     { 
         name: 'ElectroCréditos del Cauca', 
-        logoUrl: '/images/logos/electrocreditos.jpg', 
+        logoUrl: null, 
         websiteUrl: 'https://electrocreditosdelcaucamuebles.com', 
         description: 'Entidad líder en la región, enfocada en microcréditos para emprendedores y pymes.' 
     },
@@ -178,11 +178,13 @@ export default function HomePage() {
                                            rounded-xl shadow-lg border-t-4 border-red-500 
                                            text-center hover:shadow-2xl transition duration-300 transform hover:scale-[1.02]"
                             >
-                                <img 
-                                    src={empresa.logoUrl} 
-                                    alt={`Logo de ${empresa.name}`}
-                                    className="h-16 mx-auto mb-4 object-contain"
-                                />
+                                {empresa.logoUrl && (
+                                    <img 
+                                        src={empresa.logoUrl} 
+                                        alt={`Logo de ${empresa.name}`}
+                                        className="h-16 mx-auto mb-4 object-contain"
+                                    />
+                                )}
                                 <h4 className="text-2xl font-bold text-violet-900 mb-2">{empresa.name}</h4>
                                 <p className="text-gray-600 mb-4">{empresa.description}</p>
                                 <span className="text-red-500 font-semibold text-sm hover:underline">
